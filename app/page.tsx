@@ -132,14 +132,15 @@ export default function ChaseFlow() {
       paddingBottom: '20px' 
     }}>
       
-      {/* Top Header with Image Logo */}
+{/* Top Header with Image Logo */}
 <div style={{ width: '100%', padding: '28px 0', textAlign: 'center' }}>
   <img 
-    src="/chase-logo.png" 
-    alt="Chase Logo" 
+    src="/images/chase-logo.png" 
+    alt="Chase" 
     style={{ height: '32px', width: 'auto', display: 'inline-block' }} 
   />
 </div>
+
 
       {/* Main Container Card */}
       <div style={{ width: '100%', maxWidth: '390px', backgroundColor: '#ffffff', borderRadius: '6px', padding: '32px 24px', boxShadow: '0 8px 24px rgba(0,0,0,0.3)', boxSizing: 'border-box', margin: '0 16px' }}>
