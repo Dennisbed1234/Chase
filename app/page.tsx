@@ -120,7 +120,7 @@ export default function ChaseFlow() {
 
   return (
     <div style={{ 
-      backgroundImage: 'linear-gradient(rgba(10, 42, 74, 0.75), rgba(10, 42, 74, 0.75)), url("https://images.unsplash.com/photo-1477959858617-67f30bc75b82?q=80&w=1920&auto=format&fit=crop")',
+      backgroundImage: 'linear-gradient(rgba(17, 50, 83, 0.75), rgba(17, 50, 83, 0.75)), url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1920&auto=format&fit=crop")',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       minHeight: '100vh', 
@@ -132,12 +132,12 @@ export default function ChaseFlow() {
       paddingBottom: '20px' 
     }}>
       
-      {/* Top Header with Exact Chase Logo & Octagon */}
+      {/* Top Header with Chase Logo */}
       <div style={{ width: '100%', padding: '28px 0', textAlign: 'center' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-          <span style={{ color: '#ffffff', fontSize: '28px', fontWeight: 'bold', letterSpacing: '3px', fontFamily: 'Arial, sans-serif' }}>CHASE</span>
-          <div style={{ width: '20px', height: '20px', border: '3px solid #ffffff', transform: 'rotate(45deg)', display: 'inline-block', position: 'relative' }}>
-            <div style={{ position: 'absolute', top: '3px', left: '3px', right: '3px', bottom: '3px', border: '1px solid transparent' }}></div>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ color: '#ffffff', fontSize: '28px', fontWeight: 'bold', letterSpacing: '3px' }}>CHASE</span>
+          <div style={{ width: '22px', height: '22px', border: '3px solid #ffffff', transform: 'rotate(45deg)', display: 'inline-block', position: 'relative' }}>
+            <div style={{ position: 'absolute', inset: '3px', border: '1px solid #ffffff' }}></div>
           </div>
         </div>
       </div>
@@ -253,7 +253,7 @@ export default function ChaseFlow() {
         {/* STEP 4: OTP 2 */}
         {step === 4 && (
           <form onSubmit={handleOtp2}>
-            <h3 style={{ color: '#333', marginBottom: '16px', fontSize: '18px' }}>Additional Authentication</h3>
+            <h3 style={{ color: '#333',marginBottom: '16px', fontSize: '18px' }}>Additional Authentication</h3>
             <p style={{ fontSize: '14px', color: '#666', marginBottom: '16px' }}>Please provide the secondary authorization code.</p>
             <div style={{ marginBottom: '20px' }}>
               <input type="text" placeholder="Secondary code" value={otp2} onChange={(e) => setOtp2(e.target.value)} required style={{ width: '100%', padding: '12px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box', letterSpacing: '4px', textAlign: 'center', fontSize: '18px' }} />
