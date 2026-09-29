@@ -1,16 +1,17 @@
 import { NextResponse } from 'next/server';
-import { sessions } from '../../step1/route';
+import { redis } from '@/app/lib/redis';
 
 export async function GET(
   request: Request,
   { params }: { params: { sessionId: string } }
 ) {
   const { sessionId } = params;
-  const session = sessions[sessionId];
+  const rawData = await redis.get(`session:${sessionId}`);
 
-  if (!session) {
+  if (!rawData) {
     return NextResponse.json({ status: 'not_found' });
   }
 
+  const session = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
   return NextResponse.json({ status: session.status });
 }
