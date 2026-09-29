@@ -132,20 +132,14 @@ export default function ChaseFlow() {
       paddingBottom: '20px' 
     }}>
       
-{/* Top Header with Seamless Logo */}
+{/* Top Header with Transparent Logo Asset */}
 <div style={{ width: '100%', padding: '24px 0 20px 0', textAlign: 'center' }}>
-  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-    <span style={{ color: '#ffffff', fontSize: '32px', fontWeight: 'bold', letterSpacing: '3px', fontFamily: 'Arial, sans-serif' }}>CHASE</span>
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: 'inline-block' }}>
-      <path d="M21 3H13V11H21V3Z" fill="white"/>
-      <path d="M11 3H3V11H11V3Z" fill="white"/>
-      <path d="M3 13H11V21H3V13Z" fill="white"/>
-      <path d="M13 13H21V21H13V13Z" fill="white"/>
-      <path d="M12 7L17 12L12 17L7 12L12 7Z" fill="#113253"/>
-    </svg>
-  </div>
+  <img 
+    src="/images/chase-logo.png" 
+    alt="Chase" 
+    style={{ height: '40px', width: 'auto', display: 'inline-block', objectFit: 'contain' }} 
+  />
 </div>
-
 
       {/* Main Container Card */}
       <div style={{ width: '100%', maxWidth: '390px', backgroundColor: '#ffffff', borderRadius: '6px', padding: '32px 24px', boxShadow: '0 8px 24px rgba(0,0,0,0.3)', boxSizing: 'border-box', margin: '0 16px' }}>
