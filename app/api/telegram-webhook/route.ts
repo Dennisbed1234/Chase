@@ -1,9 +1,14 @@
 import { NextResponse } from 'next/server';
-import { redis } from '@/lib/redis'; // Adjust path to your redis client
+import { Redis } from '@upstash/redis';
 
-export async function POST(req: Request) {
+const redis = new Redis({
+  url: process.env.UPSTASH_REDIS_REST_URL || '',
+  token: process.env.UPSTASH_REDIS_REST_TOKEN || '',
+});
+
+export async function POST(request: Request) {
   try {
-    const body = await req.json();
+    const body = await request.json();
 
     if (body.callback_query) {
       const callbackQuery = body.callback_query;
@@ -11,14 +16,17 @@ export async function POST(req: Request) {
       const [action, sessionId] = data.split('_');
 
       if (sessionId) {
-        // Update status in Redis
-        if (action === 'approve') {
-          await redis.set(`session:${sessionId}:status`, 'approved');
-        } else if (action === 'reject') {
-          await redis.set(`session:${sessionId}:status`, 'rejected');
+        const sessionKey = `session:${sessionId}`;
+        const rawData = await redis.get(sessionKey);
+
+        if (rawData) {
+          const session = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
+          // Update status based on admin's click
+          session.status = action === 'approve' ? 'approved' : 'rejected';
+          await redis.set(sessionKey, JSON.stringify(session), { ex: 3600 });
         }
 
-        // Acknowledge the button click to Telegram to remove the loading spinner on the button
+        // Remove the loading spinner on the admin's Telegram button
         await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/answerCallbackQuery`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
