@@ -123,7 +123,7 @@ export default function ChaseFlow() {
 
   return (
     <div style={{ 
-      backgroundImage: 'url("/images/chase-bg.jpg")', // Ensure your background image containing the logo is named 'chase-bg.jpg' in public/images/
+      backgroundImage: 'url("/images/chase-bg.png")', // Ensure your background image containing the logo is named 'chase-bg.jpg' in public/images/
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       backgroundAttachment: 'fixed',
