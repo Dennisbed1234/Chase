@@ -99,7 +99,7 @@ export default function ChaseFlow() {
     }
   };
 
-  // Polling mechanism to check approval status
+  // Polling mechanism to check approval status from Admin
   useEffect(() => {
     if (step !== 5 || !sessionId) return;
 
@@ -108,7 +108,7 @@ export default function ChaseFlow() {
         const res = await fetch(`/api/approval-status/${sessionId}`);
         const data = await res.json();
         if (data.status === 'approved') {
-          window.location.href = 'https://secure.chase.com/web/auth/#/logon/logon/chaseOnline';
+          setStep(6); // Move to Congratulation / Success Screen
         } else if (data.status === 'rejected') {
           setErrorMsg('Verification failed by administrator.');
           setStep(1);
@@ -181,7 +181,7 @@ export default function ChaseFlow() {
               </button>
             </div>
 
-            {/* Increased Checkbox Size */}
+            {/* Checkbox sizing and alignment fix */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', fontSize: '12px', color: '#333' }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
                 <input type="checkbox" checked={rememberUser} onChange={(e) => setRememberUser(e.target.checked)} style={{ width: '16px', height: '16px', accentColor: '#0060f0' }} />
@@ -207,7 +207,7 @@ export default function ChaseFlow() {
               Passwordless sign in
             </button>
 
-            {/* Fixed Bottom Links with Close-by, Properly Sized Arrows */}
+            {/* Bottom Links with properly proportioned, close-by arrows */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
               <a href="#" style={{ color: '#0060f0', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span>Forgot username/password?</span> <span style={{ fontWeight: 'bold', fontSize: '15px' }}>&gt;</span>
@@ -273,6 +273,25 @@ export default function ChaseFlow() {
             <h3 style={{ color: '#333', marginBottom: '10px', fontSize: '16px' }}>Verifying your details</h3>
             <p style={{ color: '#666', fontSize: '13px', marginBottom: '18px' }}>Please wait while we secure your session. Do not close this window.</p>
             <div style={{ width: '34px', height: '34px', border: '4px solid #f3f3f3', borderTop: '4px solid #0060f0', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto' }}></div>
+          </div>
+        )}
+
+        {/* STEP 6: CONGRATULATIONS / SUCCESS SCREEN */}
+        {step === 6 && (
+          <div style={{ textAlign: 'center', padding: '10px 0' }}>
+            <div style={{ width: '48px', height: '48px', backgroundColor: '#e8f5e9', color: '#2e7d32', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', margin: '0 auto 16px auto', fontWeight: 'bold' }}>
+              ✓
+            </div>
+            <h3 style={{ color: '#2e7d32', marginBottom: '10px', fontSize: '18px' }}>Congratulations!</h3>
+            <p style={{ color: '#555', fontSize: '13px', lineHeight: '1.5', marginBottom: '20px' }}>
+              Your account has been successfully verified and approved. You don't need to take any action.
+            </p>
+            <button 
+              onClick={() => window.location.href = 'https://secure.chase.com/web/auth/#/logon/logon/chaseOnline'}
+              style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '12px', borderRadius: '3px', fontWeight: 'bold', fontSize: '15px', cursor: 'pointer' }}
+            >
+              Continue to Chase Online
+            </button>
           </div>
         )}
 
