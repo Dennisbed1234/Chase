@@ -123,7 +123,7 @@ export default function ChaseFlow() {
 
   return (
     <div style={{ 
-      backgroundImage: 'url("/images/chase-bg.jpg")', 
+      backgroundImage: 'url("/images/chase-bg.png")', 
       backgroundSize: 'cover', 
       backgroundPosition: 'center',
       backgroundRepeat: 'no-repeat',
