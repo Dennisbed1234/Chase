@@ -133,16 +133,16 @@ export default function ChaseFlow() {
       alignItems: 'center', 
       justifyContent: 'flex-start', 
       fontFamily: 'Helvetica, Arial, sans-serif', 
-      padding: '105px 16px 20px 16px' // Moved the card down further
+      padding: '125px 16px 20px 16px' // Moved the card further down
     }}>
       
-      {/* Main White Form Card (Increased height via padding) */}
+      {/* Main White Form Card */}
       <div style={{ 
         width: '100%', 
         maxWidth: '340px', 
         backgroundColor: '#ffffff', 
         borderRadius: '8px', 
-        padding: '38px 20px', // Increased vertical padding to expand the card height
+        padding: '38px 20px', 
         boxShadow: '0 8px 24px rgba(0,0,0,0.25)', 
         boxSizing: 'border-box' 
       }}>
