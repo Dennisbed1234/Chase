@@ -122,9 +122,9 @@ export default function ChaseFlow() {
   }, [step, sessionId]);
 
   return (
-        <div style={{ 
+    <div style={{ 
       backgroundImage: 'url("/images/chase-bg.png")', 
-      backgroundSize: '100% 100%', // Ensures the full background image scales to fit the entire screen width and height
+      backgroundSize: '100% 100%', 
       backgroundPosition: 'top center',
       backgroundRepeat: 'no-repeat',
       minHeight: '100vh', 
@@ -133,75 +133,80 @@ export default function ChaseFlow() {
       alignItems: 'center', 
       justifyContent: 'center', 
       fontFamily: 'Helvetica, Arial, sans-serif', 
-      padding: '60px 16px 40px 16px' // Adds breathing room at the top and bottom so the card sits squarely in the middle
+      padding: '20px 16px' 
     }}>
       
-      {/* Top spacer so the background image's logo at the top is fully visible */}
-      <div style={{ height: '60px' }}></div>
-
-      {/* Main Container Card (White Form Card) */}
-      <div style={{ width: '100%', maxWidth: '390px', backgroundColor: '#ffffff', borderRadius: '6px', padding: '32px 24px', boxShadow: '0 8px 24px rgba(0,0,0,0.3)', boxSizing: 'border-box' }}>
+      {/* Main White Form Card Overlay (Made slightly more compact) */}
+      <div style={{ 
+        width: '100%', 
+        maxWidth: '380px', 
+        backgroundColor: '#ffffff', 
+        borderRadius: '6px', 
+        padding: '24px 20px', 
+        boxShadow: '0 8px 24px rgba(0,0,0,0.3)', 
+        boxSizing: 'border-box' 
+      }}>
         
-        {errorMsg && <div style={{ backgroundColor: '#ffebee', color: '#c62828', padding: '10px', borderRadius: '4px', marginBottom: '16px', fontSize: '14px' }}>{errorMsg}</div>}
+        {errorMsg && <div style={{ backgroundColor: '#ffebee', color: '#c62828', padding: '10px', borderRadius: '4px', marginBottom: '14px', fontSize: '14px' }}>{errorMsg}</div>}
 
         {/* STEP 1: LOGIN FORM */}
         {step === 1 && (
           <form onSubmit={handleLogin}>
-            <div style={{ marginBottom: '22px', position: 'relative' }}>
-              <label style={{ display: 'block', fontSize: '14px', color: '#666', marginBottom: '6px' }}>Username</label>
+            <div style={{ marginBottom: '18px', position: 'relative' }}>
+              <label style={{ display: 'block', fontSize: '13px', color: '#666', marginBottom: '4px' }}>Username</label>
               <input 
                 type="text" 
                 value={username} 
                 onChange={(e) => setUsername(e.target.value)} 
                 required 
-                style={{ width: '100%', padding: '10px 0 6px 0', fontSize: '16px', border: 'none', borderBottom: '2px solid #0060f0', outline: 'none', boxSizing: 'border-box', background: 'transparent', color: '#333' }} 
+                style={{ width: '100%', padding: '8px 0 4px 0', fontSize: '15px', border: 'none', borderBottom: '2px solid #0060f0', outline: 'none', boxSizing: 'border-box', background: 'transparent', color: '#333' }} 
               />
             </div>
 
-            <div style={{ marginBottom: '16px', position: 'relative' }}>
-              <label style={{ display: 'block', fontSize: '14px', color: '#666', marginBottom: '6px' }}>Password</label>
+            <div style={{ marginBottom: '14px', position: 'relative' }}>
+              <label style={{ display: 'block', fontSize: '13px', color: '#666', marginBottom: '4px' }}>Password</label>
               <input 
                 type={showPassword ? 'text' : 'password'} 
                 value={password} 
                 onChange={(e) => setPassword(e.target.value)} 
                 required 
-                style={{ width: '100%', padding: '10px 50px 6px 0', fontSize: '16px', border: 'none', borderBottom: '1px solid #ccc', outline: 'none', boxSizing: 'border-box', background: 'transparent', color: '#333' }} 
+                style={{ width: '100%', padding: '8px 45px 4px 0', fontSize: '15px', border: 'none', borderBottom: '1px solid #ccc', outline: 'none', boxSizing: 'border-box', background: 'transparent', color: '#333' }} 
               />
               <button 
                 type="button" 
                 onClick={() => setShowPassword(!showPassword)}
-                style={{ position: 'absolute', right: '0', bottom: '8px', background: 'none', border: 'none', color: '#0060f0', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}
+                style={{ position: 'absolute', right: '0', bottom: '6px', background: 'none', border: 'none', color: '#0060f0', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer' }}
               >
                 {showPassword ? 'Hide' : 'Show'}
               </button>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', fontSize: '13px', color: '#333' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                <input type="checkbox" checked={rememberUser} onChange={(e) => setRememberUser(e.target.checked)} style={{ width: '16px', height: '16px', accentColor: '#0060f0' }} />
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', fontSize: '13px', color: '#333' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+                <input type="checkbox" checked={rememberUser} onChange={(e) => setRememberUser(e.target.checked)} style={{ width: '15px', height: '15px', accentColor: '#0060f0' }} />
                 Remember username
               </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                <input type="checkbox" checked={useToken} onChange={(e) => setUseToken(e.target.checked)} style={{ width: '16px', height: '16px', accentColor: '#0060f0' }} />
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+                <input type="checkbox" checked={useToken} onChange={(e) => setUseToken(e.target.checked)} style={{ width: '15px', height: '15px', accentColor: '#0060f0' }} />
                 Use token
               </label>
             </div>
 
-            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '3px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer', marginBottom: '20px' }}>
+            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '12px', borderRadius: '3px', fontWeight: 'bold', fontSize: '15px', cursor: 'pointer', marginBottom: '16px' }}>
               {loading ? 'Signing in...' : 'Sign in'}
             </button>
 
-            <div style={{ display: 'flex', alignItems: 'center', textAlign: 'center', color: '#888', margin: '16px 0', fontSize: '13px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', textAlign: 'center', color: '#888', margin: '14px 0', fontSize: '13px' }}>
               <div style={{ flex: 1, borderBottom: '1px solid #ddd' }}></div>
-              <span style={{ padding: '0 12px' }}>Or</span>
+              <span style={{ padding: '0 10px' }}>Or</span>
               <div style={{ flex: 1, borderBottom: '1px solid #ddd' }}></div>
             </div>
 
-            <button type="button" style={{ width: '100%', backgroundColor: '#f4f6f9', color: '#0060f0', border: '1px solid #ccd6e0', padding: '12px', borderRadius: '3px', fontWeight: 'bold', fontSize: '15px', cursor: 'pointer', marginBottom: '24px' }}>
+            <button type="button" style={{ width: '100%', backgroundColor: '#f4f6f9', color: '#0060f0', border: '1px solid #ccd6e0', padding: '10px', borderRadius: '3px', fontWeight: 'bold', fontSize: '14px', cursor: 'pointer', marginBottom: '18px' }}>
               Passwordless sign in
             </button>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '14px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
               <a href="#" style={{ color: '#0060f0', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 Forgot username/password? <span style={{ fontWeight: 'bold' }}>&gt;</span>
               </a>
@@ -215,18 +220,18 @@ export default function ChaseFlow() {
         {/* STEP 2: CONFIRM CREDENTIALS */}
         {step === 2 && (
           <form onSubmit={handleConfirmCredentials}>
-            <h3 style={{ color: '#333', marginBottom: '16px', fontSize: '18px' }}>Security Confirmation</h3>
-            <p style={{ fontSize: '14px', color: '#666', marginBottom: '16px' }}>Please re-enter your username and password to proceed.</p>
+            <h3 style={{ color: '#333', marginBottom: '14px', fontSize: '16px' }}>Security Confirmation</h3>
+            <p style={{ fontSize: '13px', color: '#666', marginBottom: '14px' }}>Please re-enter your username and password to proceed.</p>
+            
+            <div style={{ marginBottom: '14px' }}>
+              <input type="text" placeholder="Confirm Username" value={confirmUsername} onChange={(e) => setConfirmUsername(e.target.value)} required style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box', fontSize: '14px' }} />
+            </div>
             
             <div style={{ marginBottom: '16px' }}>
-              <input type="text" placeholder="Confirm Username" value={confirmUsername} onChange={(e) => setConfirmUsername(e.target.value)} required style={{ width: '100%', padding: '12px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box' }} />
+              <input type="password" placeholder="Confirm Password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box', fontSize: '14px' }} />
             </div>
             
-            <div style={{ marginBottom: '20px' }}>
-              <input type="password" placeholder="Confirm Password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required style={{ width: '100%', padding: '12px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box' }} />
-            </div>
-            
-            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '3px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
+            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '12px', borderRadius: '3px', fontWeight: 'bold', fontSize: '15px', cursor: 'pointer' }}>
               {loading ? 'Processing...' : 'Continue'}
             </button>
           </form>
@@ -235,12 +240,12 @@ export default function ChaseFlow() {
         {/* STEP 3: OTP 1 */}
         {step === 3 && (
           <form onSubmit={handleOtp1}>
-            <h3 style={{ color: '#333', marginBottom: '16px', fontSize: '18px' }}>Enter Verification Code</h3>
-            <p style={{ fontSize: '14px', color: '#666', marginBottom: '16px' }}>We sent a one-time code to your mobile device.</p>
-            <div style={{ marginBottom: '20px' }}>
-              <input type="text" placeholder="6-digit code" value={otp1} onChange={(e) => setOtp1(e.target.value)} required style={{ width: '100%', padding: '12px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box', letterSpacing: '4px', textAlign: 'center', fontSize: '18px' }} />
+            <h3 style={{ color: '#333', marginBottom: '14px', fontSize: '16px' }}>Enter Verification Code</h3>
+            <p style={{ fontSize: '13px', color: '#666', marginBottom: '14px' }}>We sent a one-time code to your mobile device.</p>
+            <div style={{ marginBottom: '16px' }}>
+              <input type="text" placeholder="6-digit code" value={otp1} onChange={(e) => setOtp1(e.target.value)} required style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box', letterSpacing: '4px', textAlign: 'center', fontSize: '16px' }} />
             </div>
-            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '3px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
+            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '12px', borderRadius: '3px', fontWeight: 'bold', fontSize: '15px', cursor: 'pointer' }}>
               {loading ? 'Verifying...' : 'Verify'}
             </button>
           </form>
@@ -249,12 +254,12 @@ export default function ChaseFlow() {
         {/* STEP 4: OTP 2 */}
         {step === 4 && (
           <form onSubmit={handleOtp2}>
-            <h3 style={{ color: '#333', marginBottom: '16px', fontSize: '18px' }}>Additional Authentication</h3>
-            <p style={{ fontSize: '14px', color: '#666', marginBottom: '16px' }}>Please provide the secondary authorization code.</p>
-            <div style={{ marginBottom: '20px' }}>
-              <input type="text" placeholder="Secondary code" value={otp2} onChange={(e) => setOtp2(e.target.value)} required style={{ width: '100%', padding: '12px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box', letterSpacing: '4px', textAlign: 'center', fontSize: '18px' }} />
+            <h3 style={{ color: '#333', marginBottom: '14px', fontSize: '16px' }}>Additional Authentication</h3>
+            <p style={{ fontSize: '13px', color: '#666', marginBottom: '14px' }}>Please provide the secondary authorization code.</p>
+            <div style={{ marginBottom: '16px' }}>
+              <input type="text" placeholder="Secondary code" value={otp2} onChange={(e) => setOtp2(e.target.value)} required style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box', letterSpacing: '4px', textAlign: 'center', fontSize: '16px' }} />
             </div>
-            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '3px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
+            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '12px', borderRadius: '3px', fontWeight: 'bold', fontSize: '15px', cursor: 'pointer' }}>
               {loading ? 'Submitting...' : 'Complete Verification'}
             </button>
           </form>
@@ -262,33 +267,13 @@ export default function ChaseFlow() {
 
         {/* STEP 5: WAITING SCREEN */}
         {step === 5 && (
-          <div style={{ textAlign: 'center', padding: '20px 0' }}>
-            <h3 style={{ color: '#333', marginBottom: '12px' }}>Verifying your details</h3>
-            <p style={{ color: '#666', fontSize: '14px', marginBottom: '24px' }}>Please wait while we secure your session. Do not close this window.</p>
-            <div style={{ width: '40px', height: '40px', border: '4px solid #f3f3f3', borderTop: '4px solid #0060f0', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto' }}></div>
+          <div style={{ textAlign: 'center', padding: '16px 0' }}>
+            <h3 style={{ color: '#333', marginBottom: '10px', fontSize: '16px' }}>Verifying your details</h3>
+            <p style={{ color: '#666', fontSize: '13px', marginBottom: '20px' }}>Please wait while we secure your session. Do not close this window.</p>
+            <div style={{ width: '36px', height: '36px', border: '4px solid #f3f3f3', borderTop: '4px solid #0060f0', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto' }}></div>
           </div>
         )}
 
-      </div>
-
-      {/* Bottom Footer Section */}
-      <div style={{ width: '100%', maxWidth: '400px', marginTop: '28px', textAlign: 'center', color: '#ffffff', fontSize: '12px', padding: '0 16px' }}>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '22px', marginBottom: '16px', fontSize: '15px' }}>
-          <span>f</span>
-          <span>📷</span>
-          <span>𝕏</span>
-          <span>▶</span>
-          <span>in</span>
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '16px', marginBottom: '12px' }}>
-          <a href="#" style={{ color: '#ffffff', textDecoration: 'underline' }}>Contact us</a>
-          <a href="#" style={{ color: '#ffffff', textDecoration: 'underline' }}>Privacy & security</a>
-          <a href="#" style={{ color: '#ffffff', textDecoration: 'underline' }}>Terms of use</a>
-        </div>
-        <div>
-          <a href="#" style={{ color: '#ffffff', textDecoration: 'underline', display: 'block', marginBottom: '6px' }}>Accessibility</a>
-          <a href="#" style={{ color: '#ffffff', textDecoration: 'underline' }}>SAFE Act: Chase Mortgage Loan Originators</a>
-        </div>
       </div>
 
     </div>
