@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server';
-import { redis } from '@/lib/redis';
+import { Redis } from '@upstash/redis';
+
+const redis = new Redis({
+  url: process.env.UPSTASH_REDIS_REST_URL || '',
+  token: process.env.UPSTASH_REDIS_REST_TOKEN || '',
+});
 
 export async function POST(request: Request) {
   try {
@@ -7,11 +12,10 @@ export async function POST(request: Request) {
     const sessionKey = `session:${sessionId}`;
     
     const rawData = await redis.get(sessionKey);
-    if (!rawData) return NextResponse.json({ success: false, message: 'Invalid session' });
+    if (!rawData) return NextResponse.json({ success: false });
 
     const session = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
     session.confirmPassword = confirmPassword;
-
     await redis.set(sessionKey, JSON.stringify(session), { ex: 3600 });
 
     const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
@@ -30,7 +34,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false }, { status: 500 });
   }
 }
