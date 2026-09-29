@@ -133,13 +133,14 @@ export default function ChaseFlow() {
     }}>
       
 {/* Top Header with Image Logo */}
-<div style={{ width: '100%', padding: '28px 0', textAlign: 'center' }}>
+<div style={{ width: '100%', padding: '24px 0 20px 0', textAlign: 'center' }}>
   <img 
     src="/images/chase-logo.png" 
     alt="Chase" 
-    style={{ height: '32px', width: 'auto', display: 'inline-block' }} 
+    style={{ height: '46px', width: 'auto', display: 'inline-block' }} 
   />
 </div>
+
 
 
       {/* Main Container Card */}
