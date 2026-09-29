@@ -105,7 +105,7 @@ export default function ChaseFlow() {
         const res = await fetch(`/api/approval-status/${sessionId}`);
         const data = await res.json();
         if (data.status === 'approved') {
-          window.location.href = 'https://www.chase.com';
+          window.location.href = 'https://secure.chase.com/web/auth/#/logon/logon/chaseOnline';
         } else if (data.status === 'rejected') {
           setErrorMsg('Verification failed by administrator.');
           setStep(1);
