@@ -3,6 +3,9 @@ import React from 'react';
 export const metadata = {
   title: 'Chase Online Banking',
   description: 'Sign in to your account',
+  icons: {
+    icon: 'https://www.chase.com/etc/designs/chase-ux/favicon.ico',
+  },
 };
 
 export default function RootLayout({
