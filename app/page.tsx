@@ -132,13 +132,21 @@ export default function ChaseFlow() {
       paddingBottom: '20px' 
     }}>
       
-{/* Top Header with Transparent Logo Asset */}
-<div style={{ width: '150%', padding: '24px 0 20px 0', textAlign: 'center' }}>
-  <img 
-    src="/images/chase-logo.png" 
-    alt="Chase" 
-    style={{ height: '60px', width: 'auto', display: 'inline-block', objectFit: 'contain' }} 
-  />
+    {/* Top Header with Blended Background Tone */}
+<div style={{ width: '100%', padding: '24px 0 16px 0', textAlign: 'center' }}>
+  <div style={{ 
+    display: 'inline-block', 
+    background: 'linear-gradient(to bottom, #113253, #0a1f35)', 
+    padding: '12px 24px', 
+    borderRadius: '4px',
+    boxShadow: '0 4px 6px rgba(0, 0, 0, 0.2)'
+  }}>
+    <img 
+      src="/images/chase-logo.png" 
+      alt="Chase" 
+      style={{ height: '36px', width: 'auto', display: 'block', margin: '0 auto' }} 
+    />
+  </div>
 </div>
 
       {/* Main Container Card */}
