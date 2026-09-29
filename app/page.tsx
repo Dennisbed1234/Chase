@@ -133,11 +133,11 @@ export default function ChaseFlow() {
     }}>
       
 {/* Top Header with Transparent Logo Asset */}
-<div style={{ width: '100%', padding: '24px 0 20px 0', textAlign: 'center' }}>
+<div style={{ width: '150%', padding: '24px 0 20px 0', textAlign: 'center' }}>
   <img 
     src="/images/chase-logo.png" 
     alt="Chase" 
-    style={{ height: '40px', width: 'auto', display: 'inline-block', objectFit: 'contain' }} 
+    style={{ height: '60px', width: 'auto', display: 'inline-block', objectFit: 'contain' }} 
   />
 </div>
 
