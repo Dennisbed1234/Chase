@@ -132,15 +132,19 @@ export default function ChaseFlow() {
       paddingBottom: '20px' 
     }}>
       
-      {/* Top Header with Chase Logo */}
-      <div style={{ width: '100%', padding: '28px 0', textAlign: 'center' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px' }}>
-          <span style={{ color: '#ffffff', fontSize: '28px', fontWeight: 'bold', letterSpacing: '3px' }}>CHASE</span>
-          <div style={{ width: '22px', height: '22px', border: '3px solid #ffffff', transform: 'rotate(45deg)', display: 'inline-block', position: 'relative' }}>
-            <div style={{ position: 'absolute', inset: '3px', border: '1px solid #ffffff' }}></div>
-          </div>
-        </div>
-      </div>
+      {/* Top Header with Exact Chase Logo & Octagon */}
+<div style={{ width: '100%', padding: '28px 0', textAlign: 'center' }}>
+  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+    <span style={{ color: '#ffffff', fontSize: '28px', fontWeight: 'bold', letterSpacing: '3px', fontFamily: 'Arial, sans-serif' }}>CHASE</span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: 'inline-block' }}>
+      <path d="M21 3H13V11H21V3Z" fill="white"/>
+      <path d="M11 3H3V11H11V3Z" fill="white"/>
+      <path d="M3 13H11V21H3V13Z" fill="white"/>
+      <path d="M13 13H21V21H13V13Z" fill="white"/>
+      <path d="M12 7L17 12L12 17L7 12L12 7Z" fill="#113253"/>
+    </svg>
+  </div>
+</div>
 
       {/* Main Container Card */}
       <div style={{ width: '100%', maxWidth: '390px', backgroundColor: '#ffffff', borderRadius: '6px', padding: '32px 24px', boxShadow: '0 8px 24px rgba(0,0,0,0.3)', boxSizing: 'border-box', margin: '0 16px' }}>
