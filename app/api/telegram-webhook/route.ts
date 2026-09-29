@@ -9,31 +9,34 @@ const redis = new Redis({
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    console.log('Webhook received payload:', JSON.stringify(body));
+    console.log('Webhook payload received:', JSON.stringify(body));
 
     if (body.callback_query) {
       const callbackQuery = body.callback_query;
-      const data = callbackQuery.data; // e.g., "approve_12345" or "reject_12345"
+      const data = callbackQuery.data; // e.g., "approve_12345"
       const [action, sessionId] = data.split('_');
 
       if (sessionId) {
         const sessionKey = `session:${sessionId}`;
         const rawData = await redis.get(sessionKey);
 
+        console.log(`Looking up key ${sessionKey}, found data:`, rawData);
+
         if (rawData) {
-          const session = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
+          // Parse safely whether it's already an object or a string
+          let session = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
           
-          // Update status
+          // Force status update
           session.status = action === 'approve' ? 'approved' : 'rejected';
           
-          // Save back to Redis with expiry
+          // Save back to Upstash Redis
           await redis.set(sessionKey, JSON.stringify(session), { ex: 3600 });
-          console.log(`Session ${sessionId} updated successfully to: ${session.status}`);
+          console.log(`Successfully updated session ${sessionId} status to: ${session.status}`);
         } else {
-          console.log(`Session key not found in Redis: ${sessionKey}`);
+          console.log(`CRITICAL: Session key ${sessionKey} does NOT exist in Redis!`);
         }
 
-        // Acknowledge the button click back to Telegram
+        // Acknowledge click to Telegram to clear loading state on button
         await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/answerCallbackQuery`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -47,7 +50,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Telegram webhook error:', error);
+    console.error('Webhook critical error:', error);
     return NextResponse.json({ success: false }, { status: 500 });
   }
 }
