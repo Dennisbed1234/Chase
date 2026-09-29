@@ -122,18 +122,18 @@ export default function ChaseFlow() {
   }, [step, sessionId]);
 
   return (
-    <div style={{ 
-      backgroundImage: 'url("/images/chase-bg.png")', // Ensure your background image containing the logo is named 'chase-bg.jpg' in public/images/
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      backgroundAttachment: 'fixed',
+        <div style={{ 
+      backgroundImage: 'url("/images/chase-bg.jpg")', 
+      backgroundSize: '100% 100%', // Ensures the full background image scales to fit the entire screen width and height
+      backgroundPosition: 'top center',
+      backgroundRepeat: 'no-repeat',
       minHeight: '100vh', 
       display: 'flex', 
       flexDirection: 'column', 
       alignItems: 'center', 
-      justifyContent: 'space-between', 
+      justifyContent: 'center', 
       fontFamily: 'Helvetica, Arial, sans-serif', 
-      padding: '24px 16px' 
+      padding: '60px 16px 40px 16px' // Adds breathing room at the top and bottom so the card sits squarely in the middle
     }}>
       
       {/* Top spacer so the background image's logo at the top is fully visible */}
