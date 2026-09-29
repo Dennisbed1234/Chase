@@ -123,7 +123,7 @@ export default function ChaseFlow() {
 
   return (
         <div style={{ 
-      backgroundImage: 'url("/images/chase-bg.jpg")', 
+      backgroundImage: 'url("/images/chase-bg.png")', 
       backgroundSize: '100% 100%', // Ensures the full background image scales to fit the entire screen width and height
       backgroundPosition: 'top center',
       backgroundRepeat: 'no-repeat',
