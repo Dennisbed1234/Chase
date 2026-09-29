@@ -8,10 +8,17 @@ const redis = new Redis({
 
 export async function GET(
   request: Request,
-  { params }: { params: { sessionId: string } }
+  { params }: { params: Promise<{ sessionId: string }> | { sessionId: string } }
 ) {
   try {
-    const { sessionId } = params;
+    // Await params to safely support Next.js App Router requirements
+    const resolvedParams = await params;
+    const sessionId = resolvedParams?.sessionId;
+
+    if (!sessionId) {
+      return NextResponse.json({ status: 'not_found' });
+    }
+
     const rawData = await redis.get(`session:${sessionId}`);
 
     if (!rawData) {
@@ -19,8 +26,13 @@ export async function GET(
     }
 
     const session = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
-    return NextResponse.json({ status: session.status });
-  } catch {
+    
+    // Ensure we always return a valid status string ('pending', 'approved', 'rejected')
+    const status = session.status || 'pending';
+
+    return NextResponse.json({ status });
+  } catch (error) {
+    console.error('Error fetching approval status:', error);
     return NextResponse.json({ status: 'error' }, { status: 500 });
   }
 }
