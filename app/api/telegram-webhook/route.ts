@@ -9,6 +9,7 @@ const redis = new Redis({
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    console.log('Webhook received payload:', JSON.stringify(body));
 
     if (body.callback_query) {
       const callbackQuery = body.callback_query;
@@ -21,12 +22,18 @@ export async function POST(request: Request) {
 
         if (rawData) {
           const session = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
-          // Update status based on admin's click
+          
+          // Update status
           session.status = action === 'approve' ? 'approved' : 'rejected';
+          
+          // Save back to Redis with expiry
           await redis.set(sessionKey, JSON.stringify(session), { ex: 3600 });
+          console.log(`Session ${sessionId} updated successfully to: ${session.status}`);
+        } else {
+          console.log(`Session key not found in Redis: ${sessionKey}`);
         }
 
-        // Remove the loading spinner on the admin's Telegram button
+        // Acknowledge the button click back to Telegram
         await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/answerCallbackQuery`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
