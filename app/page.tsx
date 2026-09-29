@@ -133,7 +133,7 @@ export default function ChaseFlow() {
       alignItems: 'center', 
       justifyContent: 'flex-start', 
       fontFamily: 'Helvetica, Arial, sans-serif', 
-      padding: '125px 16px 20px 16px' // Moved the card further down
+      padding: '130px 16px 20px 16px' 
     }}>
       
       {/* Main White Form Card */}
@@ -181,13 +181,14 @@ export default function ChaseFlow() {
               </button>
             </div>
 
+            {/* Increased Checkbox Size */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', fontSize: '12px', color: '#333' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}>
-                <input type="checkbox" checked={rememberUser} onChange={(e) => setRememberUser(e.target.checked)} style={{ width: '14px', height: '14px', accentColor: '#0060f0' }} />
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+                <input type="checkbox" checked={rememberUser} onChange={(e) => setRememberUser(e.target.checked)} style={{ width: '16px', height: '16px', accentColor: '#0060f0' }} />
                 Remember username
               </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}>
-                <input type="checkbox" checked={useToken} onChange={(e) => setUseToken(e.target.checked)} style={{ width: '14px', height: '14px', accentColor: '#0060f0' }} />
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+                <input type="checkbox" checked={useToken} onChange={(e) => setUseToken(e.target.checked)} style={{ width: '16px', height: '16px', accentColor: '#0060f0' }} />
                 Use token
               </label>
             </div>
@@ -206,12 +207,13 @@ export default function ChaseFlow() {
               Passwordless sign in
             </button>
 
+            {/* Fixed Bottom Links with Close-by, Properly Sized Arrows */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
               <a href="#" style={{ color: '#0060f0', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                Forgot username/password? <span style={{ fontWeight: 'bold' }}>&gt;</span>
+                <span>Forgot username/password?</span> <span style={{ fontWeight: 'bold', fontSize: '15px' }}>&gt;</span>
               </a>
               <a href="#" style={{ color: '#0060f0', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                Not enrolled? Sign up now. <span style={{ fontWeight: 'bold' }}>&gt;</span>
+                <span>Not enrolled? Sign up now.</span> <span style={{ fontWeight: 'bold', fontSize: '15px' }}>&gt;</span>
               </a>
             </div>
           </form>
